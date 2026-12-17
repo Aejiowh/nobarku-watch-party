@@ -3,8 +3,8 @@ import type { AppState, Booking, PackageId, PayMethod, Session, Status, ZoneId }
 
 const sessions: Session[] = [
   {
-    id: "s-scifi",
-    judul: "Film Sci-Fi Premiere: Orbit Terakhir",
+    id: "s-doomsday",
+    judul: "Avengers: Doomsday — Nobar Premiere",
     tipe: "bioskop",
     waktu: "2026-12-19T19:30",
     lokasi: "Cinema Kota Kasablanka • Studio 3",
@@ -13,12 +13,12 @@ const sessions: Session[] = [
     harga: 55_000,
     buka: true,
     deskripsi:
-      "Nobar malam premiere dengan layar lebar dan audio Dolby. Kumpul 30 menit sebelum film dimulai di lobi studio.",
-    poster: "scifi",
+      "Nobar malam premiere Avengers: Doomsday dengan layar lebar dan audio Dolby. Kumpul 30 menit sebelum film dimulai di lobi studio.",
+    poster: "doomsday",
   },
   {
-    id: "s-komedi",
-    judul: "Nobar Film Komedi Jumat Malam",
+    id: "s-endgame",
+    judul: "Avengers: Endgame — Nobar Ulang Jumat Malam",
     tipe: "bioskop",
     waktu: "2026-12-18T20:00",
     lokasi: "Bioskop Blok M Square • Studio 5",
@@ -27,12 +27,12 @@ const sessions: Session[] = [
     harga: 40_000,
     buka: true,
     deskripsi:
-      "Tutup minggu kerja dengan ketawa bareng. Cocok buat rombongan kantor atau teman kampus.",
-    poster: "komedi",
+      "Pemanasan sebelum Doomsday: tonton ulang Avengers: Endgame bareng rombongan kantor atau teman kampus.",
+    poster: "endgame",
   },
   {
-    id: "s-rooftop",
-    judul: "Nobar Rooftop Indie & Kopi",
+    id: "s-kiminonawa",
+    judul: "Kimi no Na wa — Nobar Rooftop & Kopi",
     tipe: "komunitas",
     waktu: "2026-12-20T18:30",
     lokasi: "Rooftop Kopi Senja, Tebet",
@@ -41,12 +41,12 @@ const sessions: Session[] = [
     harga: 65_000,
     buka: true,
     deskripsi:
-      "Pemutaran film indie lokal di rooftop, ditemani kopi susu dan obrolan santai dengan komunitas.",
-    poster: "rooftop",
+      "Nonton Kimi no Na wa (Your Name) di rooftop di bawah langit malam, ditemani kopi susu dan obrolan santai dengan komunitas.",
+    poster: "kiminonawa",
   },
   {
-    id: "s-anime",
-    judul: "Nobar Anime Marathon Weekend",
+    id: "s-kimetsu",
+    judul: "Kimetsu no Yaiba — Marathon Weekend",
     tipe: "komunitas",
     waktu: "2026-12-26T13:00",
     lokasi: "Aula Komunitas Kreatif, Depok",
@@ -55,8 +55,8 @@ const sessions: Session[] = [
     harga: 35_000,
     buka: true,
     deskripsi:
-      "Marathon tiga film anime dalam satu siang. Bawa bantal duduk sendiri biar makin betah.",
-    poster: "anime",
+      "Marathon film Kimetsu no Yaiba dalam satu siang. Bawa bantal duduk sendiri biar makin betah.",
+    poster: "kimetsu",
   },
 ];
 
@@ -92,7 +92,7 @@ const bookings: Booking[] = [
   b(
     "b-1",
     "Dimas Pratama",
-    "s-scifi",
+    "s-doomsday",
     "snack",
     "tengah",
     2,
@@ -104,7 +104,7 @@ const bookings: Booking[] = [
   b(
     "b-2",
     "Siti Rahmawati",
-    "s-scifi",
+    "s-doomsday",
     "tiket",
     "pinggir",
     1,
@@ -116,7 +116,7 @@ const bookings: Booking[] = [
   b(
     "b-3",
     "Budi Santoso",
-    "s-komedi",
+    "s-endgame",
     "rombongan",
     "belakang",
     4,
@@ -128,7 +128,7 @@ const bookings: Booking[] = [
   b(
     "b-4",
     "Ayu Lestari",
-    "s-komedi",
+    "s-endgame",
     "tiket",
     "tengah",
     2,
@@ -140,7 +140,7 @@ const bookings: Booking[] = [
   b(
     "b-5",
     "Dimas Pratama",
-    "s-rooftop",
+    "s-kiminonawa",
     "tiket",
     "belakang",
     1,
@@ -152,7 +152,7 @@ const bookings: Booking[] = [
   b(
     "b-6",
     "Rizky Maulana",
-    "s-rooftop",
+    "s-kiminonawa",
     "snack",
     "tengah",
     2,
@@ -164,7 +164,7 @@ const bookings: Booking[] = [
   b(
     "b-7",
     "Nadia Putri",
-    "s-anime",
+    "s-kimetsu",
     "rombongan",
     "tengah",
     3,

@@ -1,7 +1,7 @@
-import anime from "@/assets/posters/anime.jpg";
-import komedi from "@/assets/posters/komedi.jpg";
-import rooftop from "@/assets/posters/rooftop.jpg";
-import scifi from "@/assets/posters/scifi.jpg";
+import doomsday from "@/assets/posters/doomsday.jpg";
+import endgame from "@/assets/posters/endgame.jpg";
+import kimetsu from "@/assets/posters/kimetsu.jpg";
+import kiminonawa from "@/assets/posters/kiminonawa.jpg";
 import type { PosterKey } from "@/lib/nobar/types";
 
-export const POSTERS: Record<PosterKey, string> = { scifi, komedi, rooftop, anime };
+export const POSTERS: Record<PosterKey, string> = { doomsday, endgame, kimetsu, kiminonawa };

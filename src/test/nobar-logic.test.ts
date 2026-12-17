@@ -11,7 +11,7 @@ import { seedState } from "@/lib/nobar/seed";
 import type { BookingInput } from "@/lib/nobar/types";
 
 const input: BookingInput = {
-  sessionId: "s-scifi",
+  sessionId: "s-doomsday",
   nama: "Putri Ayu",
   paket: "tiket",
   zona: "tengah",
@@ -36,7 +36,7 @@ describe("aturan booking NobarKu", () => {
       status: "menunggu",
       milikSaya: true,
     });
-    expect(sisa(res.state, "s-scifi")).toBe(12);
+    expect(sisa(res.state, "s-doomsday")).toBe(12);
   });
 
   it("Talangin Dulu berstatus Belum Bayar", () => {
@@ -49,12 +49,12 @@ describe("aturan booking NobarKu", () => {
     expect(validasiBooking(seedState, { ...input, nama: "   " })).toMatch(/Nama/);
     expect(validasiBooking(seedState, { ...input, jumlah: 5 })).toMatch(/1 sampai 4/);
     expect(validasiBooking(seedState, { ...input, jumlah: 0 })).toMatch(/1 sampai 4/);
-    expect(validasiBooking(seedState, { ...input, sessionId: "s-anime", jumlah: 1 })).toMatch(
+    expect(validasiBooking(seedState, { ...input, sessionId: "s-kimetsu", jumlah: 1 })).toMatch(
       /penuh/,
     );
     const hampirPenuh = {
       ...seedState,
-      sessions: seedState.sessions.map((s) => (s.id === "s-scifi" ? { ...s, sisa: 1 } : s)),
+      sessions: seedState.sessions.map((s) => (s.id === "s-doomsday" ? { ...s, sisa: 1 } : s)),
     };
     expect(validasiBooking(hampirPenuh, input)).toMatch(/Sisa kuota hanya 1/);
     expect(simpanBooking(hampirPenuh, input, meta).ok).toBe(false);
@@ -64,7 +64,7 @@ describe("aturan booking NobarKu", () => {
     const res = batalkanBooking(seedState, "b-5");
     if (!res.ok) throw new Error(res.error);
     expect(res.state.bookings.some((b) => b.id === "b-5")).toBe(false);
-    expect(sisa(res.state, "s-rooftop")).toBe(12);
+    expect(sisa(res.state, "s-kiminonawa")).toBe(12);
     expect(batalkanBooking(seedState, "b-1").ok).toBe(false);
   });
 
@@ -80,12 +80,12 @@ describe("aturan booking NobarKu", () => {
   it("mengubah booking menghitung ulang kuota sesi lama dan baru", () => {
     const res = simpanBooking(
       seedState,
-      { ...input, sessionId: "s-komedi", jumlah: 3 },
+      { ...input, sessionId: "s-endgame", jumlah: 3 },
       { ...meta, editingId: "b-5" },
     );
     if (!res.ok) throw new Error(res.error);
-    expect(sisa(res.state, "s-rooftop")).toBe(12);
-    expect(sisa(res.state, "s-komedi")).toBe(6);
+    expect(sisa(res.state, "s-kiminonawa")).toBe(12);
+    expect(sisa(res.state, "s-endgame")).toBe(6);
     expect(res.state.bookings).toHaveLength(7);
   });
 });

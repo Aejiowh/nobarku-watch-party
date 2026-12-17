@@ -3,7 +3,7 @@ export type PackageId = "tiket" | "snack" | "rombongan";
 export type ZoneId = "tengah" | "pinggir" | "belakang";
 export type PayMethod = "qris" | "transfer" | "ewallet" | "talangin";
 export type Status = "lunas" | "menunggu" | "belum";
-export type PosterKey = "scifi" | "komedi" | "rooftop" | "anime";
+export type PosterKey = "doomsday" | "endgame" | "kimetsu" | "kiminonawa";
 
 export interface Session {
   id: string;

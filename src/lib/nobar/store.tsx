@@ -21,7 +21,7 @@ import {
 import { seedState } from "./seed";
 import type { AppState, BookingInput, SessionInput, Status } from "./types";
 
-const KEY = "nobarku:data:v1";
+const KEY = "nobarku:data:v2";
 
 type ActionResult = { ok: true } | { ok: false; error: string };
 
