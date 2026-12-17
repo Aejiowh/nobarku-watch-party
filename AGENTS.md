@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NobarKu architecture
+- All app data (sessions, bookings) lives in the `NobarProvider` store in `src/lib/nobar/store.tsx`, persisted to localStorage per the user's request. Why: client and admin views must stay in sync from one source.
+- Booking, quota and pricing rules are pure functions in `src/lib/nobar/logic.ts`, covered by `src/test/nobar-logic.test.ts`. Why: routes stay presentational and the rules stay testable.
+- Role (client/admin) is derived from the route (`/admin` = admin), not stored. Why: one source of truth for the mode switcher.
